@@ -1,10 +1,7 @@
 {
-  // Cloudflare publica esta carpeta tal cual y le asigna el dominio de TecnoMaster.
+  // Cloudflare publica esta carpeta tal cual.
   "name": "tecno-master",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
-  "routes": [
-    { "pattern": "www.tecno-master.com", "custom_domain": true }
-  ]
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
 }
