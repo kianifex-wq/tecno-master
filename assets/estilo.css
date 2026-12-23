@@ -79,3 +79,4 @@ button.bt{font-family:inherit}.az form .bt{color:#fff!important}
 @media(max-width:820px){.hl .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.la .bt{font-size:14px;padding:10px 12px}.ln svg{width:32px;height:32px}.ln p a:first-child{font-size:17px;white-space:normal}.dk .ne{width:100%!important}}
 @media(max-width:700px){.mt{min-width:0}.mt thead{display:none}.mt tr{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:22px 0;border-bottom:2px solid var(--li)}.mt th,.mt td{padding:0;border:0}.mt tbody th{grid-column:1/-1;font-size:21px}.mt td::after{content:attr(data-l);display:block;font-size:14px;font-weight:500;color:var(--mut)}}
+.gc{background:radial-gradient(75% 95% at 82% 30%,#c42a19,#5a130c 42%,#0b0b0c 78%);color:#fff}.gc .m{color:#e6dcd9}.gc a:not(.bt){color:#ffb4aa}.gc .bt{background:#ff4a36;color:#1a0502!important}.gc .bt:hover{background:#ff6a59}.gcx{--az:#d9301d;--az2:#b12413;--pa:#fdf1ef}
