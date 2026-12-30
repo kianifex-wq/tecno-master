@@ -3,5 +3,6 @@
   "name": "tecno-master",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+  "main": "videos-worker.js", // reparte por partes los videos de My Gym Crush (iPhone)
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/my-gym-crush/video/*"], "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
 }
