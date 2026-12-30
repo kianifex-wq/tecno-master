@@ -60,7 +60,7 @@ const mide=()=>{w=innerWidth;const H=cv.clientHeight||innerHeight;hh=innerHeight
 const meta=()=>{const y=scrollY+hh*.5;for(let i=cen.length-1;i>0;i--){const a=cen[i-1][1],b=cen[i][0],m=(a+b)/2,k=Math.max(hh*.42,(b-a)/2);if(y>m-k)return i-1+cl((y-m+k)/(2*k))}return 0};
 let mx=0,my=0,tx=0,ty=0,fu=0;addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;tx=e.clientX/w*2-1;ty=1-e.clientY/hh*2;fu=1},{passive:true});document.addEventListener('pointerleave',()=>fu=0);/* en el teléfono, un toque empuja las piezas; deslizar no las mueve */
 addEventListener('click',e=>{if(!mov)return;mx=tx=0;v3.set(e.clientX/w*2-1,1-e.clientY/hh*2,.5);toca=v3.clone();fz=1});let toca=null;
-const v3=new T.Vector3(),inv=new T.Matrix4();let fz=0,ini=null,tp=0,yc=0,par=[-1,-1],dpr=1,sum=0,cu=0;
+const v3=new T.Vector3(),inv=new T.Matrix4();let lista=0,fz=0,ini=null,tp=0,yc=0,par=[-1,-1],dpr=1,sum=0,cu=0;
 const caja=q=>{const n=q.n,[a,b]=TAM[n],V=7.567,vw=V*C.aspect;if(n=='cielo')return[0,0,1];if(n=='chat'){const y=1-ss(yc/.34);return mov?[0,1.55,Math.min(vw*.8/a,2.5/b)*y]:[-vw*.24,1.3,Math.min(vw*.36/a,2.9/b)*y]}return mov?n=='logo'?[0,1.82,Math.min(vw*.8/a,2.3/b)]:[0,1.98,Math.min(vw*.9/a,2.6/b)]:[q.l*vw*.245,-.1,Math.min(1.08,vw*.43/a,6.1/b)]};
 function cuadro(t){requestAnimationFrame(cuadro);if(!visto||document.hidden){tp=0;return}t/=1000;ini??=t;const real=tp?t-tp:.016,dt=Math.min(.05,real);tp=t;const sv=x=>1-Math.exp(-dt*x);
  /* si el equipo no llega a fluido, baja un poco la resolución en vez de trabarse */
@@ -74,7 +74,7 @@ function cuadro(t){requestAnimationFrame(cuadro);if(!visto||document.hidden){tp=
  G.position.set(lado,al+(quieto?0:Math.sin(t*.6)*.05),0);G.scale.setScalar(Math.max(es,1e-4));G.rotation.set(-my*.15+.05-(mov?al*.03:0),mx*.32-lado*.07+(quieto?0:Math.sin(t*.35)*.1),0);G.updateMatrixWorld();
  if(toca)v3.copy(toca);else v3.set(mx,my,.5);v3.unproject(C).sub(C.position).normalize();v3.multiplyScalar(-C.position.z/v3.z).add(C.position);inv.copy(G.matrixWorld).invert();v3.applyMatrix4(inv);U.pt.value.set(v3.x,v3.y);
  U.u.value=p;U.t.value=quieto?0:t-ini;U.gi.value=quieto?.5:(t-ini)*.3;U.fz.value=fz;U.naz.value=quieto?1:Math.min(1,(t-ini)/2.1);
- R.clear();R.render(F0,CF);R.render(S,C)}
+ R.clear();R.render(F0,CF);R.render(S,C);if(!lista){lista=1;cv.style.opacity=1}}
 mide();pos=meta();addEventListener('resize',()=>{if(innerWidth!==w||Math.abs(innerHeight-hh)>140)mide();else{const y=hh;hh=y}});addEventListener('load',mide);if(window.ResizeObserver)new ResizeObserver(()=>{cen=E.map(e=>{const b=e.getBoundingClientRect();return[b.top+scrollY,b.bottom+scrollY]})}).observe(document.body);
 /* mientras la galería tapa toda la pantalla no se dibuja, para cuidar la batería */
 const gal=document.querySelector('#productos');addEventListener('scroll',()=>{const b=gal.getBoundingClientRect();visto=!(b.top<=0&&b.bottom>=innerHeight)},{passive:true});
