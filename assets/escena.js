@@ -5,7 +5,7 @@ const T=window.THREE,cv=document.querySelector('#esc'),raiz=document.documentEle
 const E=[...document.querySelectorAll('[data-e]')];if(!E.length)return;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>(x=cl(x),x*x*(3-2*x));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){raiz.classList.add('sin3d');return}
+let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){raiz.classList.add('sin3d');return}
 R.autoClear=false;
 const S=new T.Scene(),C=new T.PerspectiveCamera(35,1,1,60),G=new T.Group(),N=2000;S.add(G);C.position.z=12;
 /* fondo: color de la sección con dos luces suaves y grano fino para que el degradado no haga franjas */
@@ -60,7 +60,7 @@ const mide=()=>{w=innerWidth;const H=cv.clientHeight||innerHeight;hh=innerHeight
 const meta=()=>{const y=scrollY+hh*.5;for(let i=cen.length-1;i>0;i--){const a=cen[i-1][1],b=cen[i][0],m=(a+b)/2,k=Math.max(hh*.42,(b-a)/2);if(y>m-k)return i-1+cl((y-m+k)/(2*k))}return 0};
 let mx=0,my=0,tx=0,ty=0,fu=0;addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;tx=e.clientX/w*2-1;ty=1-e.clientY/hh*2;fu=1},{passive:true});document.addEventListener('pointerleave',()=>fu=0);/* en el teléfono, un toque empuja las piezas; deslizar no las mueve */
 addEventListener('click',e=>{if(!mov)return;mx=tx=0;v3.set(e.clientX/w*2-1,1-e.clientY/hh*2,.5);toca=v3.clone();fz=1});let toca=null;
-const v3=new T.Vector3(),inv=new T.Matrix4();let lista=0,fz=0,ini=null,tp=0,yc=0,par=[-1,-1],dpr=1,sum=0,cu=0;
+const v3=new T.Vector3(),inv=new T.Matrix4();const fon=document.querySelector('#fon');let fc='',lista=0,fz=0,ini=null,tp=0,yc=0,par=[-1,-1],dpr=1,sum=0,cu=0;
 const caja=q=>{const n=q.n,[a,b]=TAM[n],V=7.567,vw=V*C.aspect;if(n=='cielo')return[0,0,1];if(n=='chat'){const y=1-ss(yc/.34);return mov?[0,1.55,Math.min(vw*.8/a,2.5/b)*y]:[-vw*.24,1.3,Math.min(vw*.36/a,2.9/b)*y]}return mov?n=='logo'?[0,1.82,Math.min(vw*.8/a,2.3/b)]:[0,1.98,Math.min(vw*.9/a,2.6/b)]:[q.l*vw*.245,-.1,Math.min(1.08,vw*.43/a,6.1/b)]};
 function cuadro(t){requestAnimationFrame(cuadro);if(!visto||document.hidden){tp=0;return}t/=1000;ini??=t;const real=tp?t-tp:.016,dt=Math.min(.05,real);tp=t;const sv=x=>1-Math.exp(-dt*x);
  /* si el equipo no llega a fluido, baja un poco la resolución en vez de trabarse */
@@ -68,7 +68,7 @@ function cuadro(t){requestAnimationFrame(cuadro);if(!visto||document.hidden){tp=
  const o=meta();pos=quieto?Math.round(o):pos+(o-pos)*sv(6.5);if(Math.abs(o-pos)<.0003)pos=o;const u=W[W.length-1].e.getBoundingClientRect().top;yc+=(Math.max(0,-u/hh)-yc)*sv(12);
  const i=Math.min(W.length-1,Math.floor(pos)),j=Math.min(W.length-1,i+1),p=pos-i,m=ss(p);
  if(par[0]!=i||par[1]!=j){forma(W[i].n).forEach((x,k)=>geo.setAttribute('a'+k,x));forma(W[j].n).forEach((x,k)=>geo.setAttribute('b'+k,x));par=[i,j]}
- const c=W[i].c.map((x,k)=>(x+(W[j].c[k]-x)*m)/255);uf.c.value.set(...c);uf.a.value=C.aspect;
+ const c=W[i].c.map((x,k)=>(x+(W[j].c[k]-x)*m)/255);uf.c.value.set(...c);const cs=`rgb(${c.map(x=>Math.round(x*255))})`;if(cs!=fc)fon.style.backgroundColor=fc=cs;uf.a.value=C.aspect;
  mx+=(tx-mx)*sv(3.2);my+=(ty-my)*sv(3.2);fz+=((fu&&!mov?1:0)-fz)*sv(mov?2.2:5);
  const qa=caja(W[i]),qb=caja(W[j]),[lado,al,es]=qa.map((x,k)=>x+(qb[k]-x)*m);
  G.position.set(lado,al+(quieto?0:Math.sin(t*.6)*.05),0);G.scale.setScalar(Math.max(es,1e-4));G.rotation.set(-my*.15+.05-(mov?al*.03:0),mx*.32-lado*.07+(quieto?0:Math.sin(t*.35)*.1),0);G.updateMatrixWorld();
