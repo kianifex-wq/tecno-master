@@ -1,0 +1,6 @@
+// Cuenta visitas para el Centro de mando. Sin cookies ni datos personales.
+(function(){var p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean),i=p[0]==='en'?1:0,w=p[i]==='calisthenics'?'calistenia':p[i]||'inicio',r='';if(p[0]==='ejemplos'||!/tecno-master\.com$/.test(location.hostname))return;
+try{var h=new URL(document.referrer).hostname;if(!/tecno-master\.com$/.test(h))r=h}catch(e){}try{r=new URLSearchParams(location.search).get('utm_source')||r}catch(e){}
+function m(e){try{var b=JSON.stringify({w:w.toLowerCase(),e:e,r:r,l:(document.documentElement.lang||'es').slice(0,2)});if(!navigator.sendBeacon||!navigator.sendBeacon('https://centro-mando-csm.pages.dev/m',b))fetch('https://centro-mando-csm.pages.dev/m',{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(x){}}
+if(document.prerendering)document.addEventListener('prerenderingchange',function(){m('ver')},{once:true});else m('ver');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var u=a.href||'',d=a.dataset||{};if(d.s)m(d.s);else if(/wa\.me/.test(u))m('whatsapp');else if(/apps\.apple\.com/.test(u))m('apple');else if(/play\.google\.com/.test(u))m('google');else if(d.ir)m(d.ir==='web'?'cuenta':'descargar')},true)})();
