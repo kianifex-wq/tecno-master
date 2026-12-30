@@ -126,7 +126,7 @@ footer .fi{margin-top:36px;padding-top:22px;border-top:1px solid #333;color:#a9a
 dialog{border:0;border-radius:30px;padding:0;max-width:440px;width:calc(100% - 32px);color:var(--k);background:#fff}dialog::backdrop{background:#000b}
 dialog>div{padding:30px 26px 26px;display:grid;gap:16px}dialog .big{font-size:31px}dialog svg{width:76px;height:69px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style><style>:lang(zh) :is(h1,h2,h3,.big),:lang(hi) :is(h1,h2,h3,.big){letter-spacing:0;line-height:1.22}</style></head><body>
+</style><style>:lang(zh) :is(h1,h2,h3,.big),:lang(hi) :is(h1,h2,h3,.big){letter-spacing:0;line-height:1.22}</style><link rel="stylesheet" href="/assets/vivo.css"></head><body>
 
 <header><div class="in"><a class="lo" href="#inicio"><i class="mk"></i>My Gym Crush</a>
 <nav id="nav"><a href="#producto">ऐप के बारे में</a><a href="#gimnasios">जिम</a><a href="#suscripciones">प्लान</a><a href="#seguridad">सुरक्षा</a><a href="#ayuda">मदद</a><select class="lg" id="lang" aria-label="भाषा"><option lang="es" value="../">Español</option><option lang="en" value="../en/">English</option><option lang="zh" value="../zh/">中文</option><option lang="hi" value="../hi/" selected>हिन्दी</option><option lang="fr" value="../fr/">Français</option><option lang="pt" value="../pt/">Português</option><option lang="ru" value="../ru/">Русский</option></select><a href="#descarga" data-ir="web">लॉग इन</a></nav>
@@ -270,4 +270,4 @@ $('#lang').onchange=e=>{const o=e.target.selectedOptions[0];try{localStorage.mgc
 $$('.li a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.mgcl=a.lang}catch(x){}}));
 }
 </script>
-</body></html>
+<script src="/assets/vivo.js" defer></script></body></html>
