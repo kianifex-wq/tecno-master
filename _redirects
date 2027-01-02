@@ -1,0 +1,3 @@
+/nexocrm /nexoscrm/ 301
+/nexocrm/ /nexoscrm/ 301
+/nexocrm/* /nexoscrm/:splat 301

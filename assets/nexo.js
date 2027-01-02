@@ -1,6 +1,6 @@
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],usd=n=>'$'+n.toLocaleString('en-US');
 /* tablero */
-const K=$('#kb');if(K){const C=$$('section',K),ini=C.map(c=>$$('button',c)),A=$('#kva'),G=$('#kvg'),T=$('#kvt'),val=b=>+b.dataset.v,D=['','NexoCRM le pone un seguimiento a tu vendedor para mañana.','Sale la cotización y queda anotada en su historial.','Te avisa si pasan los días y no contesta.','Venta ganada. Le das las gracias y le pides una reseña.'];
+const K=$('#kb');if(K){const C=$$('section',K),ini=C.map(c=>$$('button',c)),A=$('#kva'),G=$('#kvg'),T=$('#kvt'),val=b=>+b.dataset.v,D=['','NexosCRM le pone un seguimiento a tu vendedor para mañana.','Sale la cotización y queda anotada en su historial.','Te avisa si pasan los días y no contesta.','Venta ganada. Le das las gracias y le pides una reseña.'];
 const suma=()=>{let a=0,g=0;C.forEach((c,i)=>{const s=$$('button',c).reduce((x,b)=>x+val(b),0);$('.to',c).textContent=usd(s);i<4?a+=s:g+=s});A.textContent=usd(a);G.textContent=usd(g)};
 const mover=(b,i)=>{const de=C.indexOf(b.closest('section'));if(i===de||i>4||de===4)return;C[i].append(b);suma();T.textContent=`${b.dataset.n}: ${D[i]||'vuelve al comienzo.'}`;b.setAttribute('aria-label',`${b.dataset.n}, ${usd(val(b))}. ${i<4?'Pasar a '+$('h3',C[i+1]).textContent:'Venta ganada'}`)};
 let ar=null;K.addEventListener('click',e=>{const b=e.target.closest('button');if(b){mover(b,C.indexOf(b.closest('section'))+1);b.focus({preventScroll:true})}});
